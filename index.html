@@ -1,0 +1,1439 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>高考复习知识点</title>
+  <style>
+    :root {
+      --bg: #f7f4ea;
+      --paper: rgba(255, 251, 242, 0.92);
+      --ink: #1f2937;
+      --muted: #6b7280;
+      --line: rgba(31, 41, 55, 0.12);
+      --accent: #d94f2b;
+      --accent-soft: rgba(217, 79, 43, 0.12);
+      --math: #2b6cb0;
+      --chinese: #c05621;
+      --english: #2f855a;
+      --physics: #805ad5;
+      --chemistry: #dd6b20;
+      --bio: #319795;
+      --geo: #b7791f;
+      --history: #9b2c2c;
+      --politics: #4a5568;
+      --shadow: 0 20px 60px rgba(64, 44, 14, 0.12);
+      --panel-shadow: 0 16px 40px rgba(64, 44, 14, 0.1);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Noto Serif SC", "Source Han Serif SC", "STSong", serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at top left, rgba(217, 79, 43, 0.18), transparent 30%),
+        radial-gradient(circle at bottom right, rgba(43, 108, 176, 0.16), transparent 28%),
+        linear-gradient(135deg, #efe8d7, #f8f5ec 42%, #efe4cd 100%);
+      min-height: 100vh;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.35;
+      background-image:
+        linear-gradient(rgba(31, 41, 55, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(31, 41, 55, 0.03) 1px, transparent 1px);
+      background-size: 28px 28px;
+    }
+
+    .page {
+      width: min(1180px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 32px 0 56px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero {
+      background: var(--paper);
+      border: 1px solid rgba(255, 255, 255, 0.7);
+      box-shadow: var(--shadow);
+      border-radius: 24px;
+      overflow: hidden;
+      position: relative;
+      margin-bottom: 24px;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: auto -10% -40% auto;
+      width: 320px;
+      height: 320px;
+      background: radial-gradient(circle, rgba(217, 79, 43, 0.18), transparent 68%);
+      pointer-events: none;
+    }
+
+    .hero-inner {
+      display: grid;
+      grid-template-columns: 1.25fr 0.9fr;
+      gap: 24px;
+      padding: 28px;
+      align-items: stretch;
+    }
+
+    .hero-copy {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      width: fit-content;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 13px;
+      letter-spacing: 0.08em;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(2.3rem, 4vw, 4.6rem);
+      line-height: 1.05;
+      font-weight: 700;
+    }
+
+    .hero-copy p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 16px;
+      line-height: 1.8;
+      max-width: 40em;
+    }
+
+    .hero-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .metric {
+      background: rgba(255, 255, 255, 0.66);
+      border: 1px solid rgba(31, 41, 55, 0.08);
+      border-radius: 18px;
+      padding: 14px 16px;
+      backdrop-filter: blur(8px);
+      transform: translateY(16px);
+      opacity: 0;
+      animation: rise 0.7s ease forwards;
+    }
+
+    .metric:nth-child(2) {
+      animation-delay: 0.12s;
+    }
+
+    .metric:nth-child(3) {
+      animation-delay: 0.24s;
+    }
+
+    .metric strong {
+      display: block;
+      font-size: 1.5rem;
+      margin-bottom: 6px;
+    }
+
+    .metric span {
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .focus-card {
+      background:
+        linear-gradient(160deg, rgba(31, 41, 55, 0.95), rgba(53, 32, 19, 0.92)),
+        #222;
+      color: #fff8ee;
+      border-radius: 22px;
+      padding: 22px;
+      min-height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+
+    .focus-card h2 {
+      margin: 0 0 12px;
+      font-size: 1.3rem;
+    }
+
+    .focus-card p {
+      margin: 0;
+      color: rgba(255, 248, 238, 0.76);
+      line-height: 1.8;
+    }
+
+    .focus-list {
+      display: grid;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .focus-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .focus-item span:last-child {
+      font-size: 0.88rem;
+      color: rgba(255, 248, 238, 0.68);
+    }
+
+    .toolbar {
+      display: grid;
+      grid-template-columns: 1.2fr auto;
+      gap: 16px;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+
+    .search-wrap {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: rgba(255, 251, 242, 0.88);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 14px 16px;
+      box-shadow: 0 10px 30px rgba(64, 44, 14, 0.08);
+    }
+
+    .search-wrap input {
+      border: 0;
+      background: transparent;
+      outline: none;
+      width: 100%;
+      color: var(--ink);
+      font-size: 15px;
+      font-family: inherit;
+    }
+
+    .chips {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .chip {
+      border: 1px solid var(--line);
+      background: rgba(255, 251, 242, 0.88);
+      color: var(--ink);
+      border-radius: 999px;
+      padding: 10px 14px;
+      font: inherit;
+      cursor: pointer;
+      transition: 0.25s ease;
+    }
+
+    .chip.active,
+    .chip:hover {
+      background: var(--ink);
+      color: #fff8ee;
+      border-color: var(--ink);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .dashboard {
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      gap: 18px;
+      margin-bottom: 18px;
+    }
+
+    .panel {
+      background: var(--paper);
+      border-radius: 22px;
+      border: 1px solid rgba(255, 255, 255, 0.76);
+      box-shadow: var(--panel-shadow);
+      overflow: hidden;
+    }
+
+    .panel-header {
+      padding: 20px 22px 14px;
+      border-bottom: 1px solid rgba(31, 41, 55, 0.08);
+    }
+
+    .panel-titleline {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 8px;
+    }
+
+    .panel h2 {
+      margin: 0;
+      font-size: 1.45rem;
+    }
+
+    .panel p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.75;
+    }
+
+    .countdown-body {
+      padding: 18px 22px 22px;
+      display: grid;
+      gap: 18px;
+    }
+
+    .countdown-stats {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .stat-box {
+      background: rgba(255, 255, 255, 0.64);
+      border: 1px solid rgba(31, 41, 55, 0.08);
+      border-radius: 18px;
+      padding: 16px;
+    }
+
+    .stat-box strong {
+      display: block;
+      font-size: 1.8rem;
+      margin-bottom: 6px;
+    }
+
+    .stat-box span {
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .calendar {
+      display: grid;
+      gap: 10px;
+    }
+
+    .calendar-head,
+    .calendar-grid {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .calendar-head div {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+
+    .day {
+      aspect-ratio: 1 / 1;
+      border-radius: 16px;
+      display: grid;
+      place-items: center;
+      background: rgba(255, 255, 255, 0.68);
+      border: 1px solid rgba(31, 41, 55, 0.06);
+      font-size: 0.95rem;
+    }
+
+    .day.muted {
+      opacity: 0.35;
+    }
+
+    .day.today {
+      border-color: var(--ink);
+      font-weight: 700;
+    }
+
+    .day.exam {
+      background: var(--accent);
+      color: #fff8ee;
+      font-weight: 700;
+      border-color: var(--accent);
+    }
+
+    .day.study {
+      background: rgba(43, 108, 176, 0.14);
+      color: var(--math);
+      font-weight: 700;
+    }
+
+    .legend {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    .legend span {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      display: inline-block;
+    }
+
+    .mistake-layout {
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      gap: 18px;
+      margin-top: 18px;
+    }
+
+    .mistake-form,
+    .mistake-list {
+      padding: 18px 22px 22px;
+    }
+
+    .form-grid {
+      display: grid;
+      gap: 12px;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    label.field {
+      display: grid;
+      gap: 8px;
+      color: var(--ink);
+      font-size: 0.95rem;
+    }
+
+    .field input,
+    .field select,
+    .field textarea {
+      width: 100%;
+      border: 1px solid rgba(31, 41, 55, 0.12);
+      border-radius: 14px;
+      padding: 12px 14px;
+      font: inherit;
+      color: var(--ink);
+      background: rgba(255, 255, 255, 0.7);
+      outline: none;
+      resize: vertical;
+      min-height: 48px;
+    }
+
+    .field textarea {
+      min-height: 96px;
+    }
+
+    .upload-tip {
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    .form-actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .primary-btn,
+    .ghost-btn,
+    .small-btn {
+      border: 1px solid transparent;
+      border-radius: 999px;
+      font: inherit;
+      cursor: pointer;
+      transition: 0.25s ease;
+    }
+
+    .primary-btn {
+      background: var(--ink);
+      color: #fff8ee;
+      padding: 12px 18px;
+    }
+
+    .ghost-btn {
+      background: rgba(255, 255, 255, 0.7);
+      color: var(--ink);
+      border-color: rgba(31, 41, 55, 0.12);
+      padding: 12px 18px;
+    }
+
+    .small-btn {
+      padding: 8px 12px;
+      background: transparent;
+      color: var(--accent);
+      border-color: rgba(217, 79, 43, 0.24);
+    }
+
+    .mistake-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .mistake-cards {
+      display: grid;
+      gap: 14px;
+      max-height: 720px;
+      overflow: auto;
+      padding-right: 4px;
+    }
+
+    .mistake-card {
+      border: 1px solid rgba(31, 41, 55, 0.08);
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.68);
+      padding: 16px;
+      display: grid;
+      gap: 12px;
+    }
+
+    .mistake-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .mistake-head h3 {
+      margin: 0 0 6px;
+      font-size: 1.08rem;
+    }
+
+    .mistake-meta {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      color: var(--muted);
+      font-size: 0.86rem;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: rgba(31, 41, 55, 0.08);
+    }
+
+    .mistake-card p {
+      margin: 0;
+    }
+
+    .mistake-image {
+      width: 100%;
+      max-height: 220px;
+      object-fit: contain;
+      border-radius: 14px;
+      border: 1px solid rgba(31, 41, 55, 0.08);
+      background: #fff;
+    }
+
+    .card {
+      background: var(--paper);
+      border-radius: 22px;
+      border: 1px solid rgba(255, 255, 255, 0.76);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      transform: translateY(20px);
+      opacity: 0;
+      animation: rise 0.7s ease forwards;
+    }
+
+    .card-header {
+      padding: 20px 22px 16px;
+      border-bottom: 1px solid rgba(31, 41, 55, 0.08);
+    }
+
+    .topline {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    .subject-tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      color: #fff;
+    }
+
+    .card h3 {
+      margin: 0 0 8px;
+      font-size: 1.4rem;
+    }
+
+    .summary {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.75;
+    }
+
+    .card-body {
+      padding: 18px 22px 22px;
+      display: grid;
+      gap: 18px;
+    }
+
+    details {
+      border: 1px solid rgba(31, 41, 55, 0.08);
+      border-radius: 16px;
+      padding: 14px 16px;
+      background: rgba(255, 255, 255, 0.6);
+    }
+
+    summary {
+      list-style: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-weight: 700;
+    }
+
+    summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .summary-note {
+      font-size: 0.88rem;
+      color: var(--muted);
+      font-weight: 400;
+    }
+
+    .detail-content {
+      padding-top: 14px;
+      color: #374151;
+      line-height: 1.85;
+      border-top: 1px dashed rgba(31, 41, 55, 0.12);
+      margin-top: 14px;
+    }
+
+    .detail-content ul {
+      margin: 0;
+      padding-left: 20px;
+    }
+
+    .detail-content li + li {
+      margin-top: 8px;
+    }
+
+    .empty {
+      display: none;
+      text-align: center;
+      padding: 48px 20px;
+      color: var(--muted);
+      background: rgba(255, 251, 242, 0.72);
+      border: 1px dashed rgba(31, 41, 55, 0.16);
+      border-radius: 20px;
+      margin-top: 18px;
+    }
+
+    .footer-note {
+      margin-top: 22px;
+      color: var(--muted);
+      text-align: center;
+      font-size: 0.92rem;
+    }
+
+    @keyframes rise {
+      to {
+        transform: translateY(0);
+        opacity: 1;
+      }
+    }
+
+    @media (max-width: 900px) {
+      .hero-inner,
+      .toolbar,
+      .dashboard,
+      .mistake-layout,
+      .grid {
+        grid-template-columns: 1fr;
+      }
+
+      .chips {
+        justify-content: flex-start;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page {
+        width: min(100% - 20px, 1180px);
+        padding-top: 18px;
+      }
+
+      .hero-inner,
+      .card-header,
+      .card-body {
+        padding-left: 16px;
+        padding-right: 16px;
+      }
+
+      .hero-metrics {
+        grid-template-columns: 1fr;
+      }
+
+      .countdown-stats,
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+
+      h1 {
+        font-size: 2.3rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <section class="hero">
+      <div class="hero-inner">
+        <div class="hero-copy">
+          <div>
+            <span class="eyebrow">GAOKAO REVIEW BOARD</span>
+            <h1>高考复习知识点</h1>
+            <p>
+              把零散笔记整理成一张能随时翻、随时查、随时补充的复习地图。你可以按学科分类，
+              把高频考点、易错点、万能模板和公式结论都放进来。
+            </p>
+          </div>
+          <div class="hero-metrics">
+            <div class="metric">
+              <strong>7</strong>
+              <span>当前学科分区</span>
+            </div>
+            <div class="metric">
+              <strong>错题本</strong>
+              <span>整理题目截图和反思</span>
+            </div>
+            <div class="metric">
+              <strong>2026.06.07</strong>
+              <span>高考倒计时目标日</span>
+            </div>
+          </div>
+        </div>
+        <aside class="focus-card">
+          <div>
+            <h2>今天先背什么</h2>
+            <p>我把你的学科组合改成了语文、数学、英语、物理、化学、地理，并额外保留生物专区，方便你兼顾会考或补充复习。</p>
+          </div>
+          <div class="focus-list">
+            <div class="focus-item">
+              <span>语文古诗文默写</span>
+              <span>15 min</span>
+            </div>
+            <div class="focus-item">
+              <span>数学导数错题回看</span>
+              <span>20 min</span>
+            </div>
+            <div class="focus-item">
+              <span>地理区位分析模板</span>
+              <span>25 min</span>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="dashboard">
+      <article class="panel">
+        <div class="panel-header">
+          <div class="panel-titleline">
+            <h2>高考倒计时</h2>
+            <span class="summary-note">目标日期：2026 年 6 月 7 日</span>
+          </div>
+          <p>这里会自动按今天日期计算距离 2026 年 6 月 7 日还有多少天，并把当前月的学习节奏放进日历。</p>
+        </div>
+        <div class="countdown-body">
+          <div class="countdown-stats">
+            <div class="stat-box">
+              <strong id="daysLeft">0</strong>
+              <span>距离高考天数</span>
+            </div>
+            <div class="stat-box">
+              <strong id="weeksLeft">0</strong>
+              <span>约剩余周数</span>
+            </div>
+            <div class="stat-box">
+              <strong id="currentDate">-</strong>
+              <span>今天日期</span>
+            </div>
+          </div>
+          <div class="calendar">
+            <div class="panel-titleline">
+              <h2 id="calendarTitle">复习日历</h2>
+              <span class="summary-note">蓝色是本周重点复习日</span>
+            </div>
+            <div class="calendar-head">
+              <div>一</div>
+              <div>二</div>
+              <div>三</div>
+              <div>四</div>
+              <div>五</div>
+              <div>六</div>
+              <div>日</div>
+            </div>
+            <div class="calendar-grid" id="calendarGrid"></div>
+            <div class="legend">
+              <span><i class="dot" style="background: rgba(43, 108, 176, 0.6);"></i>重点复习日</span>
+              <span><i class="dot" style="background: var(--ink);"></i>今天</span>
+              <span><i class="dot" style="background: var(--accent);"></i>高考</span>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="panel">
+        <div class="panel-header">
+          <div class="panel-titleline">
+            <h2>错题本设计</h2>
+            <span class="summary-note">先做成轻量、能长期坚持的版本</span>
+          </div>
+          <p>比起一开始做得很复杂，更重要的是录入快、回顾快、能看出错因。下面这套结构就是围绕这三件事设计的。</p>
+        </div>
+        <div class="countdown-body">
+          <details open>
+            <summary>一条错题建议记录什么 <span class="summary-note">最少五项就够用</span></summary>
+            <div class="detail-content">
+              <ul>
+                <li>学科 + 知识点：以后筛选回顾时最有用。</li>
+                <li>题目标题：比如“导数单调区间判断”或“工业流程铁元素守恒”。</li>
+                <li>错因分类：审题失误、概念不清、计算失误、步骤不完整。</li>
+                <li>正确思路：下次碰到同类题应该先做什么。</li>
+                <li>题目截图：手机拍照或截图上传，回看最直观。</li>
+              </ul>
+            </div>
+          </details>
+          <details>
+            <summary>为什么这样设计比较好 <span class="summary-note">减少维护成本</span></summary>
+            <div class="detail-content">
+              <ul>
+                <li>字段少，录入不累，你更容易坚持。</li>
+                <li>错因和知识点是复盘核心，比只存图片更有价值。</li>
+                <li>题目图片放在最后上传，没空时也能先记文字版。</li>
+              </ul>
+            </div>
+          </details>
+        </div>
+      </article>
+    </section>
+
+    <section class="toolbar">
+      <label class="search-wrap" aria-label="搜索知识点">
+        <span>检索</span>
+        <input id="searchInput" type="text" placeholder="输入关键词，比如 导数、议论文、电场、人口迁移">
+      </label>
+      <div class="chips" id="chips">
+        <button class="chip active" data-filter="all">全部</button>
+        <button class="chip" data-filter="语文">语文</button>
+        <button class="chip" data-filter="数学">数学</button>
+        <button class="chip" data-filter="英语">英语</button>
+        <button class="chip" data-filter="物理">物理</button>
+        <button class="chip" data-filter="化学">化学</button>
+        <button class="chip" data-filter="地理">地理</button>
+        <button class="chip" data-filter="生物">生物</button>
+      </div>
+    </section>
+
+    <section class="grid" id="knowledgeGrid">
+      <article class="card" data-subject="语文" data-search="语文 现代文 阅读 议论文 诗歌 文言文 作文">
+        <div class="card-header">
+          <div class="topline">
+            <span class="subject-tag" style="background: var(--chinese);">语文</span>
+            <span class="summary-note">阅读 + 作文 + 古诗文</span>
+          </div>
+          <h3>高频答题模板</h3>
+          <p class="summary">把现代文阅读、古诗鉴赏、作文立意的常用表达整理在一页里，考试时更容易调用。</p>
+        </div>
+        <div class="card-body">
+          <details open>
+            <summary>现代文阅读 <span class="summary-note">人物形象 / 句段作用 / 标题含义</span></summary>
+            <div class="detail-content">
+              <ul>
+                <li>人物形象题：概括身份特征，再结合情节和描写分析性格，最后点出主题意义。</li>
+                <li>句段作用题：从内容、结构、情感三方面答，注意开头铺垫、中间照应、结尾深化主旨。</li>
+                <li>标题含义题：先写表层义，再写深层象征义，最后联系主旨和作者情感。</li>
+              </ul>
+            </div>
+          </details>
+          <details>
+            <summary>文言文 <span class="summary-note">实词 / 虚词 / 翻译</span></summary>
+            <div class="detail-content">
+              <ul>
+                <li>实词优先看语境，再联想课内迁移。</li>
+                <li>翻译坚持“字字落实”，补出省略成分，注意特殊句式。</li>
+                <li>筛选信息题先排除张冠李戴、时序错乱、无中生有。</li>
+              </ul>
+            </div>
+          </details>
+        </div>
+      </article>
+
+      <article class="card" data-subject="数学" data-search="数学 导数 圆锥曲线 数列 立体几何 三角函数">
+        <div class="card-header">
+          <div class="topline">
+            <span class="subject-tag" style="background: var(--math);">数学</span>
+            <span class="summary-note">公式 + 题型方法</span>
+          </div>
+          <h3>压轴题拆解框架</h3>
+          <p class="summary">适合收纳导数、圆锥曲线、数列、立体几何这类大题的固定思路和常见卡点。</p>
+        </div>
+        <div class="card-body">
+          <details open>
+            <summary>导数大题 <span class="summary-note">单调性 / 极值 / 不等式</span></summary>
+            <div class="detail-content">
+              <ul>
+                <li>先确定定义域，再求导，优先整理导函数零点和符号区间。</li>
+                <li>证明不等式时，常转化为构造函数求最值或比较函数差值。</li>
+                <li>遇到含参数问题，先分参数范围讨论，再结合图像理解边界情况。</li>
+              </ul>
+            </div>
+          </details>
+          <details>
+            <summary>圆锥曲线 <span class="summary-note">设点 / 设线 / 韦达</span></summary>
+            <div class="detail-content">
+              <ul>
+                <li>直线与曲线联立后，优先观察判别式和韦达定理能不能建立关系。</li>
+                <li>焦点弦、中点弦、定点定值问题，先回忆有没有经典结论可直接套用。</li>
+                <li>计算很长时留意“斜率设而不求”和对称性化简。</li>
+              </ul>
+            </div>
+          </details>
+        </div>
+      </article>
+
+      <article class="card" data-subject="英语" data-search="英语 阅读 完形 语法填空 作文 续写 听力">
+        <div class="card-header">
+          <div class="topline">
+            <span class="subject-tag" style="background: var(--english);">英语</span>
+            <span class="summary-note">阅读 + 写作 + 语法</span>
+          </div>
+          <h3>提分句型与写作素材</h3>
+          <p class="summary">把应用文、读后续写、高级替换词和语法填空易错点集中整理，冲刺阶段很好用。</p>
+        </div>
+        <div class="card-body">
+          <details open>
+            <summary>应用文写作 <span class="summary-note">邀请信 / 建议信 / 通知</span></summary>
+            <div class="detail-content">
+              <ul>
+                <li>开头交代写信目的，中间写具体信息或建议，结尾表达期待与感谢。</li>
+                <li>准备一组万能表达：I am writing to..., It would be appreciated if..., I would be delighted if...</li>
+                <li>检查时重点看时态、人称、单复数和拼写。</li>
+              </ul>
+            </div>
+          </details>
+          <details>
+            <summary>读后续写 <span class="summary-note">情绪线 / 动作链 / 环境描写</span></summary>
+            <div class="detail-content">
+              <ul>
+                <li>先明确原文人物关系和情感走向，再决定续写冲突与转折。</li>
+                <li>多积累动作链表达，让情节推进更自然。</li>
+                <li>结尾最好回扣主题，形成情感升华。</li>
+              </ul>
+            </div>
+          </details>
+        </div>
+      </article>
+
+      <article class="card" data-subject="物理" data-search="物理 受力 电场 图像 运动 学科 核心">
+        <div class="card-header">
+          <div class="topline">
+            <span class="subject-tag" style="background: var(--physics);">物理</span>
+            <span class="summary-note">模型 + 图像 + 实验</span>
+          </div>
+          <h3>受力与图像题清单</h3>
+          <p class="summary">把运动学、力学、电场图像题常见突破口收纳在这里，尤其适合二轮时反复刷。</p>
+        </div>
+        <div class="card-body">
+          <details open>
+            <summary>核心方法 <span class="summary-note">受力 / 电场 / 图像</span></summary>
+            <div class="detail-content">
+              <ul>
+                <li>复杂过程题先分阶段，再对每一阶段列规律和方程。</li>
+                <li>电场与磁场题优先判断方向，再看功能关系和轨迹特征。</li>
+                <li>图像题一定先读斜率、面积、截距分别对应什么物理量。</li>
+              </ul>
+            </div>
+          </details>
+          <details>
+            <summary>实验提醒 <span class="summary-note">步骤 / 误差 / 单位</span></summary>
+            <div class="detail-content">
+              <ul>
+                <li>实验题牢记“装置作用 + 操作目的 + 误差分析”三步。</li>
+                <li>作图题和读数题最后一定回查单位、有效数字和方向。</li>
+                <li>多过程题先找守恒量，再判断临界状态。</li>
+              </ul>
+            </div>
+          </details>
+        </div>
+      </article>
+
+      <article class="card" data-subject="化学" data-search="化学 氧化还原 离子方程式 实验 工艺流程 平衡">
+        <div class="card-header">
+          <div class="topline">
+            <span class="subject-tag" style="background: var(--chemistry);">化学</span>
+            <span class="summary-note">方程式 + 工艺流程 + 实验</span>
+          </div>
+          <h3>流程题与实验题模板</h3>
+          <p class="summary">适合整理氧化还原、离子共存、平衡移动和工业流程题的固定判断顺序。</p>
+        </div>
+        <div class="card-body">
+          <details open>
+            <summary>工艺流程 <span class="summary-note">目的 / 条件 / 除杂</span></summary>
+            <div class="detail-content">
+              <ul>
+                <li>看每一步操作时，先问“目的是转化、分离还是提纯”。</li>
+                <li>条件变化要联想到反应速率、平衡移动和产率。</li>
+                <li>除杂题注意“不引入新杂质”和“目标离子保留”。</li>
+              </ul>
+            </div>
+          </details>
+          <details>
+            <summary>氧化还原 <span class="summary-note">化合价 / 电子转移 / 配平</span></summary>
+            <div class="detail-content">
+              <ul>
+                <li>先标化合价，找到升降变化，再配平电子转移数。</li>
+                <li>离子方程式检查电荷守恒、原子守恒、拆分是否合理。</li>
+                <li>实验现象描述要避免“生成了某物质”这种推断性表达。</li>
+              </ul>
+            </div>
+          </details>
+        </div>
+      </article>
+
+      <article class="card" data-subject="地理" data-search="地理 区位 人口迁移 气候 河流 农业 工业">
+        <div class="card-header">
+          <div class="topline">
+            <span class="subject-tag" style="background: var(--geo);">地理</span>
+            <span class="summary-note">区位分析 + 综合题</span>
+          </div>
+          <h3>综合题答题框架</h3>
+          <p class="summary">把区位条件、人口迁移、农业工业布局、气候和河流专题的答题模板集中放在这张卡片里。</p>
+        </div>
+        <div class="card-body">
+          <details open>
+            <summary>区位分析 <span class="summary-note">自然条件 / 社会经济 / 交通</span></summary>
+            <div class="detail-content">
+              <ul>
+                <li>自然条件常写地形、气候、水源、土壤。</li>
+                <li>社会经济常写市场、劳动力、政策、技术、交通。</li>
+                <li>答题要分点，先总后分，尽量和材料信息对应。</li>
+              </ul>
+            </div>
+          </details>
+          <details>
+            <summary>描述变化类 <span class="summary-note">时间 / 空间 / 原因</span></summary>
+            <div class="detail-content">
+              <ul>
+                <li>描述分布先看“哪里多哪里少”，再看变化趋势。</li>
+                <li>原因分析通常从自然因素和人为因素两条线展开。</li>
+                <li>审图时先读图例、方向、经纬度和数值范围。</li>
+              </ul>
+            </div>
+          </details>
+        </div>
+      </article>
+
+      <article class="card" data-subject="生物" data-search="生物 遗传 生态 细胞 代谢 实验">
+        <div class="card-header">
+          <div class="topline">
+            <span class="subject-tag" style="background: var(--bio);">生物</span>
+            <span class="summary-note">保留专区</span>
+          </div>
+          <h3>遗传与实验补充卡</h3>
+          <p class="summary">按你的要求保留一个生物专区，适合放遗传题步骤、实验结论和高频图表。</p>
+        </div>
+        <div class="card-body">
+          <details open>
+            <summary>遗传题 <span class="summary-note">显隐性 / 基因型 / 概率</span></summary>
+            <div class="detail-content">
+              <ul>
+                <li>先判断显隐性和伴性遗传可能性，再推基因型。</li>
+                <li>系谱图注意从“特殊个体”突破，比如无中生有。</li>
+                <li>概率题最后回查事件是否独立、是否需要分类相加。</li>
+              </ul>
+            </div>
+          </details>
+          <details>
+            <summary>实验与生态 <span class="summary-note">变量 / 对照 / 曲线</span></summary>
+            <div class="detail-content">
+              <ul>
+                <li>实验设计先明确自变量、因变量和无关变量控制。</li>
+                <li>曲线题看起点、拐点、平台期分别代表什么过程。</li>
+                <li>生态题常从种间关系、能量流动、物质循环切入。</li>
+              </ul>
+            </div>
+          </details>
+        </div>
+      </article>
+    </section>
+
+    <section class="mistake-layout">
+      <article class="panel">
+        <div class="panel-header">
+          <div class="panel-titleline">
+            <h2>录入错题</h2>
+            <span class="summary-note">数据保存在当前浏览器</span>
+          </div>
+          <p>你可以手动记录错题，也可以把题目截图直接上传。第一次先走“文字 + 图片 + 错因”这条最稳的路线。</p>
+        </div>
+        <div class="mistake-form">
+          <form id="mistakeForm" class="form-grid">
+            <div class="form-row">
+              <label class="field">
+                <span>题目标题</span>
+                <input type="text" id="mistakeTitle" placeholder="例如：导数单调区间判断">
+              </label>
+              <label class="field">
+                <span>学科</span>
+                <select id="mistakeSubject">
+                  <option>语文</option>
+                  <option>数学</option>
+                  <option>英语</option>
+                  <option>物理</option>
+                  <option>化学</option>
+                  <option>地理</option>
+                  <option>生物</option>
+                </select>
+              </label>
+            </div>
+            <div class="form-row">
+              <label class="field">
+                <span>知识点</span>
+                <input type="text" id="mistakeTopic" placeholder="例如：导数 / 工艺流程 / 人口迁移">
+              </label>
+              <label class="field">
+                <span>错因分类</span>
+                <select id="mistakeReason">
+                  <option>审题失误</option>
+                  <option>概念不清</option>
+                  <option>计算失误</option>
+                  <option>步骤不完整</option>
+                  <option>方法没想到</option>
+                </select>
+              </label>
+            </div>
+            <label class="field">
+              <span>正确思路</span>
+              <textarea id="mistakeFix" placeholder="写下这题应该怎么做，下次碰到同类题先看什么、先算什么。"></textarea>
+            </label>
+            <label class="field">
+              <span>题目截图</span>
+              <input type="file" id="mistakeImage" accept="image/*">
+              <span class="upload-tip">建议单张截图压缩后再上传。这个版本会把图片和文字一起保存在浏览器本地。</span>
+            </label>
+            <div class="form-actions">
+              <button type="submit" class="primary-btn">加入错题本</button>
+              <button type="button" class="ghost-btn" id="clearFormBtn">清空表单</button>
+            </div>
+          </form>
+        </div>
+      </article>
+
+      <article class="panel">
+        <div class="panel-header">
+          <div class="panel-titleline">
+            <h2>我的错题本</h2>
+            <span class="summary-note" id="mistakeCount">0 条记录</span>
+          </div>
+          <p>建议每晚只回看当天新增错题和最近三天重复出错的类型，这样更容易看到进步。</p>
+        </div>
+        <div class="mistake-list">
+          <div class="mistake-toolbar">
+            <span class="summary-note">按时间倒序展示</span>
+            <button class="small-btn" id="clearMistakesBtn" type="button">清空错题本</button>
+          </div>
+          <div class="mistake-cards" id="mistakeCards"></div>
+          <div class="empty" id="mistakeEmpty" style="display: block;">
+            这里还没有错题记录。先从今天最典型的一道题开始，记录标题、错因和正确思路就够了。
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <div class="empty" id="emptyState">
+      没找到对应内容，可以换个关键词，或者直接在 `index.html` 里继续补充你的知识点。
+    </div>
+
+    <p class="footer-note">现在这版已经包含知识点卡片、错题本、本地图片上传和 2026 年 6 月 7 日高考倒计时日历。</p>
+  </main>
+
+  <script>
+    const chips = document.querySelectorAll(".chip");
+    const cards = document.querySelectorAll(".card");
+    const searchInput = document.getElementById("searchInput");
+    const emptyState = document.getElementById("emptyState");
+    const examDate = new Date("2026-06-07T00:00:00+08:00");
+    const daysLeftEl = document.getElementById("daysLeft");
+    const weeksLeftEl = document.getElementById("weeksLeft");
+    const currentDateEl = document.getElementById("currentDate");
+    const calendarTitleEl = document.getElementById("calendarTitle");
+    const calendarGridEl = document.getElementById("calendarGrid");
+    const mistakeForm = document.getElementById("mistakeForm");
+    const clearFormBtn = document.getElementById("clearFormBtn");
+    const clearMistakesBtn = document.getElementById("clearMistakesBtn");
+    const mistakeCardsEl = document.getElementById("mistakeCards");
+    const mistakeCountEl = document.getElementById("mistakeCount");
+    const mistakeEmptyEl = document.getElementById("mistakeEmpty");
+    const imageInput = document.getElementById("mistakeImage");
+
+    let activeFilter = "all";
+    let mistakes = loadMistakes();
+
+    function updateCards() {
+      const keyword = searchInput.value.trim().toLowerCase();
+      let visibleCount = 0;
+
+      cards.forEach((card) => {
+        const subject = card.dataset.subject;
+        const haystack = card.dataset.search.toLowerCase();
+        const matchFilter = activeFilter === "all" || subject === activeFilter;
+        const matchKeyword = !keyword || haystack.includes(keyword);
+        const shouldShow = matchFilter && matchKeyword;
+
+        card.style.display = shouldShow ? "" : "none";
+        if (shouldShow) visibleCount += 1;
+      });
+
+      emptyState.style.display = visibleCount === 0 ? "block" : "none";
+    }
+
+    function loadMistakes() {
+      try {
+        return JSON.parse(localStorage.getItem("gaokao-mistakes") || "[]");
+      } catch {
+        return [];
+      }
+    }
+
+    function saveMistakes() {
+      localStorage.setItem("gaokao-mistakes", JSON.stringify(mistakes));
+    }
+
+    function formatDate(date) {
+      return date.toLocaleDateString("zh-CN", {
+        month: "numeric",
+        day: "numeric"
+      });
+    }
+
+    function getSubjectColor(subject) {
+      const colors = {
+        "语文": "var(--chinese)",
+        "数学": "var(--math)",
+        "英语": "var(--english)",
+        "物理": "var(--physics)",
+        "化学": "var(--chemistry)",
+        "地理": "var(--geo)",
+        "生物": "var(--bio)"
+      };
+      return colors[subject] || "var(--ink)";
+    }
+
+    function renderMistakes() {
+      mistakeCardsEl.innerHTML = "";
+      mistakeCountEl.textContent = `${mistakes.length} 条记录`;
+      mistakeEmptyEl.style.display = mistakes.length ? "none" : "block";
+
+      mistakes.forEach((item, index) => {
+        const card = document.createElement("article");
+        card.className = "mistake-card";
+        card.innerHTML = `
+          <div class="mistake-head">
+            <div>
+              <h3>${item.title}</h3>
+              <div class="mistake-meta">
+                <span class="pill" style="background:${getSubjectColor(item.subject)};color:#fff8ee;">${item.subject}</span>
+                <span class="pill">${item.topic || "未填写知识点"}</span>
+                <span class="pill">${item.reason}</span>
+                <span class="pill">${item.date}</span>
+              </div>
+            </div>
+            <button class="small-btn" type="button" data-delete="${index}">删除</button>
+          </div>
+          <p>${item.fix}</p>
+          ${item.image ? `<img class="mistake-image" src="${item.image}" alt="${item.title}">` : ""}
+        `;
+        mistakeCardsEl.appendChild(card);
+      });
+
+      mistakeCardsEl.querySelectorAll("[data-delete]").forEach((button) => {
+        button.addEventListener("click", () => {
+          mistakes.splice(Number(button.dataset.delete), 1);
+          saveMistakes();
+          renderMistakes();
+        });
+      });
+    }
+
+    function updateCountdown() {
+      const today = new Date();
+      const todayStart = new Date(today.getFullYear(), today.getMonth(), today.getDate());
+      const diffTime = examDate - todayStart;
+      const daysLeft = Math.max(0, Math.ceil(diffTime / (1000 * 60 * 60 * 24)));
+      const weeksLeft = Math.ceil(daysLeft / 7);
+
+      daysLeftEl.textContent = daysLeft;
+      weeksLeftEl.textContent = weeksLeft;
+      currentDateEl.textContent = today.toLocaleDateString("zh-CN", {
+        month: "numeric",
+        day: "numeric"
+      });
+    }
+
+    function renderCalendar() {
+      const today = new Date();
+      const year = today.getFullYear();
+      const month = today.getMonth();
+      const firstDay = new Date(year, month, 1);
+      const firstWeekday = (firstDay.getDay() + 6) % 7;
+      const daysInMonth = new Date(year, month + 1, 0).getDate();
+      const prevMonthDays = new Date(year, month, 0).getDate();
+      const studyDays = new Set([1, 3, 5]);
+
+      calendarTitleEl.textContent = `${year} 年 ${month + 1} 月复习日历`;
+      calendarGridEl.innerHTML = "";
+
+      for (let i = 0; i < firstWeekday; i += 1) {
+        const day = document.createElement("div");
+        day.className = "day muted";
+        day.textContent = prevMonthDays - firstWeekday + i + 1;
+        calendarGridEl.appendChild(day);
+      }
+
+      for (let date = 1; date <= daysInMonth; date += 1) {
+        const day = document.createElement("div");
+        const current = new Date(year, month, date);
+        const weekday = current.getDay();
+        day.className = "day";
+        day.textContent = date;
+
+        if (studyDays.has(weekday)) {
+          day.classList.add("study");
+        }
+
+        if (
+          current.getFullYear() === today.getFullYear() &&
+          current.getMonth() === today.getMonth() &&
+          current.getDate() === today.getDate()
+        ) {
+          day.classList.add("today");
+        }
+
+        if (
+          current.getFullYear() === examDate.getFullYear() &&
+          current.getMonth() === examDate.getMonth() &&
+          current.getDate() === examDate.getDate()
+        ) {
+          day.classList.add("exam");
+        }
+
+        calendarGridEl.appendChild(day);
+      }
+    }
+
+    function readImage(file) {
+      return new Promise((resolve) => {
+        if (!file) {
+          resolve("");
+          return;
+        }
+
+        const reader = new FileReader();
+        reader.onload = () => resolve(reader.result);
+        reader.readAsDataURL(file);
+      });
+    }
+
+    chips.forEach((chip) => {
+      chip.addEventListener("click", () => {
+        chips.forEach((item) => item.classList.remove("active"));
+        chip.classList.add("active");
+        activeFilter = chip.dataset.filter;
+        updateCards();
+      });
+    });
+
+    searchInput.addEventListener("input", updateCards);
+    clearFormBtn.addEventListener("click", () => mistakeForm.reset());
+    clearMistakesBtn.addEventListener("click", () => {
+      mistakes = [];
+      saveMistakes();
+      renderMistakes();
+    });
+
+    mistakeForm.addEventListener("submit", async (event) => {
+      event.preventDefault();
+
+      const title = document.getElementById("mistakeTitle").value.trim();
+      const subject = document.getElementById("mistakeSubject").value;
+      const topic = document.getElementById("mistakeTopic").value.trim();
+      const reason = document.getElementById("mistakeReason").value;
+      const fix = document.getElementById("mistakeFix").value.trim();
+
+      if (!title || !fix) {
+        alert("请至少填写题目标题和正确思路。");
+        return;
+      }
+
+      const image = await readImage(imageInput.files[0]);
+      mistakes.unshift({
+        title,
+        subject,
+        topic,
+        reason,
+        fix,
+        image,
+        date: formatDate(new Date())
+      });
+
+      saveMistakes();
+      renderMistakes();
+      mistakeForm.reset();
+    });
+
+    updateCountdown();
+    renderCalendar();
+    renderMistakes();
+  </script>
+</body>
+</html>
